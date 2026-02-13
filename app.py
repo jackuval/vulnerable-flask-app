@@ -16,9 +16,10 @@ def lookup():
         return "Please provide a 'hostname' parameter.", 400
 
     # VULNERABILITY: User input is directly concatenated into a system command.
-    result = os.popen("ping -c 1 " + hostname).read()
+    command = "ping -c 1 " + hostname
+    result = os.popen(command).read()
+
     return f"<pre>Pinging {hostname}...\\n\\n{result}</pre>", 200
 
 if __name__ == '__main__':
-    # Running in debug mode is also a security risk in production.
     app.run(host='0.0.0.0', port=5000, debug=True)
